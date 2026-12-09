@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore an example monthly environmental donation and find a cause you care about.">
+    <title>Donate to Protect the Ecosystem</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="donation.css">
+    <script src="donation.js" defer></script>
+</head>
+
+<body class="donation-page">
+    <nav class="container-fluid" aria-label="Main navigation">
+        <div class="navbar">
+            <div class="brand">
+                <a href="index.html">Preserve the Ecosystem</a>
+            </div>
+            <ul>
+                <li><a href="donation.html">Donate to the Causes!</a></li>
+                <li><a href="#impact-data">Our Sources</a></li>
+                <li><a href="contact.html">Contact Information</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="donation-shell">
+        <header class="donation-hero">
+            <p class="eyebrow">start making an impact today.</p>
+            <h1>How Much Do You Spend on Average?</h1>
+            <p class="intro">Estimate what a 5–10% monthly donation could look like for you.</p>
+        </header>
+
+        <section class="spending-panel" aria-labelledby="spending-heading">
+            <h2 id="spending-heading">average monthly spending</h2>
+            <div class="spending-value">
+                <output id="spending-output" for="spending-slider">NT$2,500</output>
+                <span>per month</span>
+            </div>
+            <label class="visually-hidden" for="spending-slider">Average monthly spending in New Taiwan dollars</label>
+            <input id="spending-slider" type="range" min="0" max="30000" step="25" value="2500">
+            <div class="range-labels" aria-hidden="true">
+                <span>NT$0</span>
+                <span>NT$30,000</span>
+            </div>
+            <p class="slider-hint">Slide to adjust your estimate.</p>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-heading">
+            <div class="section-heading">
+                <p class="eyebrow">Your estimate</p>
+                <h2 id="results-heading">What could that look like?</h2>
+            </div>
+            <div class="result-grid" aria-live="polite">
+                <article class="result-card result-card-featured">
+                    <span class="result-label">Monthly Donation</span>
+                    <p class="result-amount"><span id="monthly-low">NT$125</span><span class="result-to">–</span><span
+                            id="monthly-high">NT$250</span></p>
+                    <p>5–10% of the monthly spending amount you entered.</p>
+                </article>
+                <article class="result-card">
+                    <span class="result-label">Annual Donation</span>
+                    <p class="result-amount"><span id="yearly-low">NT$1,500</span><span class="result-to">–</span><span
+                            id="yearly-high">NT$3,000</span></p>
+                    <p>Monthly donation amounts added up.</p>
+                </article>
+                <article class="result-card">
+                    <span class="result-label">100 Annual Donations</span>
+                    <p class="result-amount"><span id="community-low">NT$150,000</span><span
+                            class="result-to">–</span><span id="community-high">NT$300,000</span></p>
+                    <p>If 100 people giving the same monthly amount.</p>
+                </article>
+            </div>
+            <p class="estimate-note">This is an estimate of donations, which does not promise any specific environment
+                outcome. However, any amount may make a difference.</p>
+        </section>
+
+        <section class="impact-section" id="impact-data" aria-labelledby="impact-heading">
+            <div class="section-heading">
+                <p class="eyebrow">Why it matters</p>
+                <h2 id="impact-heading">It is our duty to help our struggling planet Earth.</h2>
+            </div>
+            <div class="impact-grid">
+                <article class="impact-card">
+                    <p class="impact-stat">1+ truckload</p>
+                    <p>More than a garbage truck’s worth of plastic enters the ocean every minute.</p>
+                    <a href="https://oceanconservancy.org/work/plastics/" target="_blank"
+                        rel="noopener noreferrer">Source: Ocean Conservancy</a>
+                </article>
+                <article class="impact-card">
+                    <p class="impact-stat">11 soccer fields</p>
+                    <p>WWF reports tropical primary rainforest was lost at about 11 soccer fields per minute in 2025.
+                    </p>
+                    <a href="https://www.worldwildlife.org/our-work/forests/deforestation-and-forest-degradation/"
+                        target="_blank" rel="noopener noreferrer">Source: WWF</a>
+                </article>
+            </div>
+            <p class="estimate-note">Statistics describe the scale of these issues; donations to different organizations
+                fund different work.</p>
+        </section>
+
+        <section class="cause-section" aria-labelledby="cause-heading">
+            <div class="section-heading">
+                <p class="eyebrow">Your Motivation</p>
+                <h2 id="cause-heading">What are you most interested in protecting?</h2>
+                <p>Choose a topic to see a suggested organization, then explore other ways to give. Of course, donating
+                    to multiple associations is much encouraged.</p>
+            </div>
+            <div class="cause-options" role="group" aria-label="Choose an environmental cause">
+                <button type="button" class="cause-option" data-topic="ocean" aria-pressed="false">Cleaner
+                    oceans</button>
+                <button type="button" class="cause-option" data-topic="energy" aria-pressed="false">Keep fossil fuels in
+                    the ground</button>
+                <button type="button" class="cause-option" data-topic="waste" aria-pressed="false">Reduce waste and
+                    plastic</button>
+                <button type="button" class="cause-option" data-topic="forests" aria-pressed="false">Plant and protect
+                    trees</button>
+            </div>
+        </section>
+
+        <section class="organizations-section" aria-labelledby="organizations-heading">
+            <div class="section-heading">
+                <p class="eyebrow">Explore organizations</p>
+                <h2 id="organizations-heading">More ways to make a difference</h2>
+                <p id="organization-list-description">Choose a topic above to get a recommendation. Other organizations
+                    will be listed here.</p>
+            </div>
+            <ul id="organization-list" class="organization-list" aria-describedby="organization-list-description"></ul>
+        </section>
+    </main>
+
+    <dialog class="recommendation-dialog" id="recommendation-dialog" aria-labelledby="dialog-heading">
+        <button class="dialog-close" type="button" aria-label="Close recommendation">×</button>
+        <p class="eyebrow">A place to start</p>
+        <h2 id="dialog-heading">Your recommended organization</h2>
+        <div id="recommendation-content"></div>
+    </dialog>
+</body>
+
+</html>
