@@ -1,0 +1,143 @@
+html {
+    min-height: 100%;
+    background: #193d3b;
+    overflow-x: clip;
+}
+
+body.sources-page {
+    --sources-ink: #fff;
+    --sources-muted: #e0e9e1;
+    --sources-leaf: #a9c77d;
+    --sources-water: #85d2ce;
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--sources-ink);
+    background:
+        radial-gradient(ellipse at 10% 12%, rgb(115 148 79 / 36%), transparent 36rem),
+        radial-gradient(ellipse at 92% 38%, rgb(40 126 130 / 42%), transparent 42rem),
+        linear-gradient(145deg, #263d30 0%, #183f3b 52%, #183c50 100%);
+    font-family: Arial, Helvetica, sans-serif;
+    isolation: isolate;
+    animation: none;
+}
+
+body.sources-page::after {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: soft-light;
+    opacity: 0.19;
+}
+
+body.sources-page .navbar .brand a:hover,
+body.sources-page .navbar .brand a:focus-visible,
+body.sources-page .navbar ul li a:hover,
+body.sources-page .navbar ul li a:focus-visible {
+    color: var(--sources-leaf);
+}
+
+.sources-main {
+    position: relative;
+    z-index: 1;
+    width: min(940px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+.sources-heading {
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--sources-leaf);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.sources-heading h1,
+.works-cited h2 {
+    margin: 0;
+    color: var(--sources-ink);
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-weight: 400;
+    text-transform: capitalize;
+}
+
+.sources-heading h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.98;
+}
+
+.works-cited {
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid rgb(244 240 223 / 24%);
+    background: rgb(16 35 33 / 54%);
+}
+
+.works-cited h2 {
+    margin-bottom: 1.75rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.works-cited ol {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.works-cited li {
+    padding-left: 2rem;
+    color: var(--sources-muted);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    text-indent: -2rem;
+}
+
+.works-cited a {
+    color: var(--sources-water);
+    text-decoration: underline;
+    text-decoration-color: var(--sources-water);
+    text-underline-offset: 0.2em;
+}
+
+.works-cited a:hover,
+.works-cited a:focus-visible {
+    color: var(--sources-leaf);
+    text-decoration-color: var(--sources-leaf);
+}
+
+@media (max-width: 700px) {
+    body.sources-page .navbar {
+        flex-direction: column;
+    }
+
+    body.sources-page .navbar .brand {
+        font-size: clamp(1.35rem, 5vw, 2rem);
+    }
+
+    body.sources-page .navbar ul {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    body.sources-page .navbar ul li a {
+        padding: 0.4em 0.65em;
+        font-size: clamp(0.85rem, 3.8vw, 1.1rem);
+    }
+
+    .sources-main {
+        width: min(100% - 1.25rem, 940px);
+    }
+}
