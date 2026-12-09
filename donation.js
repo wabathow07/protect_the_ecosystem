@@ -105,8 +105,8 @@ function updateDonationEstimate() {
     document.querySelector("#monthly-high").textContent = formatCurrency(monthlyHigh);
     document.querySelector("#yearly-low").textContent = formatCurrency(monthlyLow * 12);
     document.querySelector("#yearly-high").textContent = formatCurrency(monthlyHigh * 12);
-    document.querySelector("#community-low").textContent = formatCurrency(monthlyLow * 12 * 100);
-    document.querySelector("#community-high").textContent = formatCurrency(monthlyHigh * 12 * 100);
+    document.querySelector("#community-low").textContent = formatCurrency(monthlyLow * 12 * 1000);
+    document.querySelector("#community-high").textContent = formatCurrency(monthlyHigh * 12 * 1000);
 }
 
 function makeOrganizationCard(organization, recommended = false) {
