@@ -184,61 +184,6 @@ a {
     color: inherit;
 }
 
-.container-fluid {
-    position: relative;
-    width: calc(100% + 200px);
-    margin-inline: -100px;
-    z-index: 2;
-}
-
-.navbar {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #1a1a1a;
-}
-
-.navbar a {
-    color: white;
-    text-decoration: none;
-    padding: 15px;
-    display: block;
-}
-
-.navbar .brand {
-    font-size: 35px;
-    color: black;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    cursor: pointer;
-    color: white;
-}
-
-.navbar ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-}
-
-.navbar ul li a {
-    color: white;
-    font-size: 20px;
-    display: block;
-    padding: 0.4em 1.6em;
-    transition: .4s;
-    font-weight: 600;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-}
-
-.navbar .brand a:hover {
-    color: brown;
-}
-
-.navbar ul li a:hover {
-    color: brown;
-}
-
 .land-sticky-boundary {
     position: relative;
     display: grid;
@@ -340,11 +285,11 @@ a {
 
 .land-animal-copy p {
     margin: 0.5rem 0 0;
-    font-size: 20px;
+    font-size: 25px;
 }
 
 .land-animal-copy h3 {
-    font-size: 30px;
+    font-size: 40px;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 
@@ -384,7 +329,6 @@ body.land.land-reveal-ready .land-animal.is-visible {
 
 .land-carousel-track {
     position: absolute;
-    gap: 1rem;
     top: 0;
     left: 0;
     display: flex;
@@ -420,42 +364,6 @@ body.land.land-reveal-ready .land-animal.is-visible {
     animation-play-state: paused;
 }
 
-.land-footer {
-    display: flex;
-    justify-content: flex-end;
-    padding-bottom: 150px;
-}
-
-.land-carousel:last-of-type {
-    margin-bottom: 2rem;
-}
-
-.land-water-link {
-    display: flex;
-    width: fit-content;
-    align-items: center;
-    gap: 0.3rem;
-    color: #fff;
-    font: 700 0.9rem/1.2 Helvetica, Arial, sans-serif;
-    text-decoration: none;
-    filter: blur(0.02em);
-}
-
-.land-water-link>span:first-child {
-    position: relative;
-    top: -2px;
-}
-
-.land-water-link:hover,
-.land-water-link:focus-visible {
-    color: #fff;
-}
-
-.land-water-link:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
 @media (max-width: 1100px) {
     .land-animal {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -479,11 +387,6 @@ body.land.land-reveal-ready .land-animal.is-visible {
 @media (max-width: 700px) {
     body {
         padding-inline: 20px;
-    }
-
-    .container-fluid {
-        width: calc(100% + 40px);
-        margin-inline: -20px;
     }
 
     .land-sticky-boundary {
@@ -513,10 +416,6 @@ body.land.land-reveal-ready .land-animal.is-visible {
 
     .land-animal:nth-child(even) {
         grid-template-columns: minmax(0, 1fr) minmax(110px, 0.7fr);
-    }
-
-    .land-water-link {
-        font-size: 0.8rem;
     }
 }
 
