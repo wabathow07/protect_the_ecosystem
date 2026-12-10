@@ -81,16 +81,8 @@ body.water p {
     color: var(--water-scroll-text-color, #b7edff);
 }
 
-body.water .navbar a {
-    color: #b7edff;
-}
-
 body.water p {
     filter: blur(0.02em);
-}
-
-body.water .navbar a:hover {
-    color: #1c7793;
 }
 
 body.water .water-title h1 {
@@ -1091,25 +1083,6 @@ body.water-lightbox-open {
 }
 
 @media (max-width: 700px) {
-    body.water .navbar {
-        flex-direction: column;
-    }
-
-    body.water .navbar .brand {
-        font-size: clamp(1.35rem, 5vw, 2rem);
-    }
-
-    body.water .navbar ul {
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    body.water .navbar ul li a {
-        padding: 0.4em 0.65em;
-        font-size: clamp(0.85rem, 3.8vw, 1.1rem);
-    }
-
     body.water main {
         padding-right: 4.5rem;
     }
