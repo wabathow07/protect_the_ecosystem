@@ -34,13 +34,6 @@ body.sources-page::after {
     opacity: 0.19;
 }
 
-body.sources-page .navbar .brand a:hover,
-body.sources-page .navbar .brand a:focus-visible,
-body.sources-page .navbar ul li a:hover,
-body.sources-page .navbar ul li a:focus-visible {
-    color: var(--sources-leaf);
-}
-
 .sources-main {
     position: relative;
     z-index: 1;
@@ -118,25 +111,6 @@ body.sources-page .navbar ul li a:focus-visible {
 }
 
 @media (max-width: 700px) {
-    body.sources-page .navbar {
-        flex-direction: column;
-    }
-
-    body.sources-page .navbar .brand {
-        font-size: clamp(1.35rem, 5vw, 2rem);
-    }
-
-    body.sources-page .navbar ul {
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    body.sources-page .navbar ul li a {
-        padding: 0.4em 0.65em;
-        font-size: clamp(0.85rem, 3.8vw, 1.1rem);
-    }
-
     .sources-main {
         width: min(100% - 1.25rem, 940px);
     }
