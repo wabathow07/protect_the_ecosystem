@@ -119,60 +119,6 @@ a {
     color: inherit;
 }
 
-.container-fluid {
-    position: relative;
-    width: 100%;
-    z-index: 2;
-}
-
-.navbar {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #1a1a1a;
-}
-
-.navbar a {
-    color: white;
-    text-decoration: none;
-    padding: 15px;
-    display: block;
-}
-
-.navbar .brand {
-    font-size: 35px;
-    color: black;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    cursor: pointer;
-    color: white;
-}
-
-.navbar ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-}
-
-.navbar ul li a {
-    color: white;
-    font-size: 20px;
-    display: block;
-    padding: 0.4em 1.6em;
-    transition: .4s;
-    font-weight: 600;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-}
-
-.navbar .brand a:hover {
-    color: brown;
-}
-
-.navbar ul li a:hover {
-    color: brown;
-}
-
 .home-action {
     box-sizing: border-box;
     width: fit-content;
