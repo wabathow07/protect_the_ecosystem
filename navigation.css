@@ -1,0 +1,96 @@
+nav.container-fluid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+body.land > nav.container-fluid {
+    width: calc(100% + 200px);
+    margin-inline: -100px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem clamp(1rem, 3vw, 2rem);
+    background-color: #1a1a1a;
+}
+
+.navbar a {
+    display: block;
+    padding: 0.65rem 0.8rem;
+    color: #fff;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.navbar .brand {
+    flex-shrink: 0;
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navbar ul li a {
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+    color: var(--nav-hover-color, brown);
+}
+
+body.donation-page,
+body.sources-page {
+    --nav-hover-color: #a9c77d;
+}
+
+body.water {
+    --nav-hover-color: #1c7793;
+}
+
+@media (max-width: 760px) {
+    body.land > nav.container-fluid {
+        width: calc(100% + 40px);
+        margin-inline: -20px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .navbar .brand {
+        font-size: clamp(1.35rem, 5vw, 2rem);
+        text-align: center;
+    }
+
+    .navbar ul {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navbar ul li a {
+        padding: 0.4em 0.65em;
+        font-size: clamp(0.85rem, 3.8vw, 1.1rem);
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar a {
+        transition: none;
+    }
+}
