@@ -15,10 +15,17 @@ body {
 
 body.home {
     display: flex;
-    height: 100svh;
-    min-height: 0;
+    min-height: 100svh;
     flex-direction: column;
-    overflow: hidden;
+    overflow-x: clip;
+}
+
+body.home h1,
+body.home h2,
+body.home h3,
+body.home h4 {
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-weight: 400;
 }
 
 body.contact-page {
@@ -55,8 +62,79 @@ h1 {
 
 .home .content-section {
     flex: 1;
-    min-height: 0;
+    min-height: calc(100svh - 4rem);
     padding: clamp(1rem, 3vw, 2rem);
+}
+
+.home-followup {
+    --sources-ink: #fff;
+    --sources-muted: #e0e9e1;
+    --sources-leaf: #a9c77d;
+    --sources-water: #85d2ce;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    min-height: 70vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 5vw, 4rem);
+    background:
+        radial-gradient(ellipse at 10% 12%, rgb(115 148 79 / 36%), transparent 36rem),
+        radial-gradient(ellipse at 92% 38%, rgb(40 126 130 / 42%), transparent 42rem),
+        linear-gradient(145deg, #263d30 0%, #183f3b 52%, #183c50 100%);
+    color: var(--sources-ink);
+    text-align: center;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.home-reveal-ready .home-followup:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(3rem);
+}
+
+.home-followup h2 {
+    max-width: 18ch;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.home-followup p {
+    max-width: 60ch;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.6;
+}
+
+.home-followup-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.home-followup-links a {
+    padding: 0.8rem 1.1rem;
+    border-radius: 0.25rem;
+    background-color: var(--sources-water);
+    color: #193d3b;
+    font-weight: 700;
+    transition: background-color 180ms ease;
+}
+
+.home-followup-links a:hover,
+.home-followup-links a:focus-visible {
+    background-color: var(--sources-leaf);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-followup {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 body.contact-page .content-section {
@@ -136,27 +214,32 @@ a {
 }
 
 .home-action a {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 1.1em;
     text-decoration: none;
     transition: color 180ms ease;
 }
 
+.home-action-arrow {
+    position: absolute;
+    bottom: 0.1em;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #24231c;
+    font: 700 0.9rem/1 Arial, Helvetica, sans-serif;
+    pointer-events: none;
+}
+
 .home-read-more {
-    display: flex;
+    display: block;
     justify-self: stretch;
     box-sizing: border-box;
     width: 100%;
     margin-top: 0.35em;
-    padding-right: 90px;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 40px;
     color: white;
     font: 700 0.9rem/1.2 Arial, Helvetica, sans-serif;
-}
-
-.home-read-more span:nth-child(2) {
-    position: relative;
-    top: 2px;
+    text-align: center;
 }
 
 .home-action .land-link:hover,
