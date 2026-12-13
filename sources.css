@@ -17,7 +17,7 @@ body.sources-page {
         radial-gradient(ellipse at 10% 12%, rgb(115 148 79 / 36%), transparent 36rem),
         radial-gradient(ellipse at 92% 38%, rgb(40 126 130 / 42%), transparent 42rem),
         linear-gradient(145deg, #263d30 0%, #183f3b 52%, #183c50 100%);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Helvetica, Arial, sans-serif;
     isolation: isolate;
     animation: none;
 }
