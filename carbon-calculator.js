@@ -6,6 +6,49 @@ const quickCategories = [
     { name: "Services and digital activity", fields: ["digital-streaming", "digital-services"] },
 ];
 
+const quickSuggestions = {
+    "Home energy": {
+        heading: "Reduce your home energy footprint",
+        tips: [
+            "Unplug appliances on standby and avoid leaving chargers plugged in.",
+            "Use a smart or programmable thermostat to reduce unnecessary heating and cooling.",
+            "Improve insulation and switch to efficient LED lighting and appliances.",
+        ],
+    },
+    Transportation: {
+        heading: "Reduce your transportation footprint",
+        tips: [
+            "Use public transport, walk, or cycle instead of driving alone whenever possible.",
+            "Combine errands and work from home when your job allows it.",
+            "For a new vehicle, consider an electric model and reduce unnecessary flights.",
+        ],
+    },
+    Food: {
+        heading: "Reduce your food footprint",
+        tips: [
+            "Cut back on red meat, especially beef and lamb.",
+            "Choose more plant-based meals and local, seasonal produce.",
+            "Plan meals, store leftovers, and compost food scraps to reduce waste.",
+        ],
+    },
+    "Shopping and consumer goods": {
+        heading: "Reduce your shopping footprint",
+        tips: [
+            "Buy second-hand clothing and electronics before purchasing new items.",
+            "Choose durable, repairable products and repair items before replacing them.",
+            "Borrow or rent items you rarely use instead of buying them.",
+        ],
+    },
+    "Services and digital activity": {
+        heading: "Reduce your digital footprint",
+        tips: [
+            "Reduce unnecessary high-data streaming and choose lower-quality settings when possible.",
+            "Download content once instead of repeatedly streaming it.",
+            "Delete unused cloud files and limit unnecessary online services.",
+        ],
+    },
+};
+
 const emissionFactors = {
     electricity: 0.471,
     naturalGas: 2.048,
@@ -38,6 +81,43 @@ const emissionFactors = {
 
 const quickForm = document.querySelector("#quick-calculator");
 const quickResults = document.querySelector("#quick-results");
+const quickSuggestionDialog = document.querySelector("#quick-suggestion-dialog");
+const quickSuggestionContent = document.querySelector("#quick-suggestion-content");
+const quickSuggestionClose = document.querySelector(".quick-suggestion-close");
+
+function showQuickSuggestion(category) {
+    const suggestion = quickSuggestions[category.name];
+    const heading = document.createElement("h2");
+    heading.id = "quick-suggestion-heading";
+    heading.textContent = suggestion.heading;
+
+    const intro = document.createElement("p");
+    intro.className = "quick-suggestion-intro";
+    intro.textContent = `Your highest habit score is in ${category.name} (${category.score.toFixed(1)} / 5). Start with one of these changes:`;
+
+    const list = document.createElement("ul");
+    suggestion.tips.forEach((tip) => {
+        const item = document.createElement("li");
+        item.textContent = tip;
+        list.append(item);
+    });
+
+    const source = document.createElement("a");
+    source.href = "https://carbonmarketnetwork.com/blog/how-to-calculate-carbon-footprint/#How_to_Reduce_Your_Carbon_Footprint";
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.textContent = "Read the full carbon footprint reduction guide";
+
+    quickSuggestionContent.replaceChildren(heading, intro, list, source);
+    quickSuggestionDialog.showModal();
+}
+
+quickSuggestionClose.addEventListener("click", () => quickSuggestionDialog.close());
+quickSuggestionDialog.addEventListener("click", (event) => {
+    if (event.target === quickSuggestionDialog) {
+        quickSuggestionDialog.close();
+    }
+});
 
 quickForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -52,13 +132,16 @@ quickForm.addEventListener("submit", (event) => {
         return { name: category.name, score };
     });
     const totalScore = categoryScores.reduce((total, category) => total + category.score * 2, 0);
+    const topCategory = categoryScores.reduce((highest, category) =>
+        category.score > highest.score ? category : highest
+    );
 
     const heading = document.createElement("h4");
     heading.textContent = `Your habit score: ${totalScore.toFixed(0)} / 50`;
 
     const note = document.createElement("p");
     note.className = "result-note";
-    note.textContent = "Higher scores mean you agreed with more high-impact habits. This compares your answers across five categories; it is not a measured CO₂e footprint.";
+    note.textContent = "Higher scores mean you agreed with more high-impact habits.";
 
     const list = document.createElement("div");
     list.className = "score-list";
@@ -82,7 +165,13 @@ quickForm.addEventListener("submit", (event) => {
         list.append(row);
     });
 
-    quickResults.replaceChildren(heading, note, list);
+    const suggestionButton = document.createElement("button");
+    suggestionButton.className = "calculator-button quick-suggestion-button";
+    suggestionButton.type = "button";
+    suggestionButton.textContent = "Where should I start?";
+    suggestionButton.addEventListener("click", () => showQuickSuggestion(topCategory));
+
+    quickResults.replaceChildren(heading, note, list, suggestionButton);
     quickResults.hidden = false;
 });
 
@@ -270,10 +359,6 @@ detailedForm.addEventListener("submit", (event) => {
         breakdown.append(row);
     });
 
-    const note = document.createElement("p");
-    note.className = "result-note";
-    note.textContent = "This is a screening estimate, not a complete personal inventory. Home energy is divided by household members; transport, food, shopping, and digital inputs are treated as your personal activity.";
-
-    detailedResults.replaceChildren(heading, totalElement, breakdown, note);
+    detailedResults.replaceChildren(heading, totalElement, breakdown);
     detailedResults.hidden = false;
 });
