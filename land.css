@@ -343,6 +343,7 @@ body.land.land-reveal-ready .land-animal.is-visible {
     flex: 0 0 auto;
     height: 100%;
     gap: 1rem;
+    padding-right: 1rem;
 }
 
 .land-carousel-group img {
