@@ -176,6 +176,73 @@
     display: none;
 }
 
+.quick-suggestion-button {
+    margin-top: 1.25rem;
+}
+
+.quick-suggestion-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(560px, calc(100vw - 2rem));
+    max-width: 560px;
+    max-height: min(90vh, 760px);
+    margin: 0;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    overflow-y: auto;
+    border: 1px solid rgb(244 240 223 / 30%);
+    border-radius: 0;
+    color: var(--sources-ink, #fff);
+    background: linear-gradient(145deg, #23463f, #163d49);
+    box-shadow: 0 26px 90px rgb(0 0 0 / 48%);
+    transform: translate(-50%, -50%);
+}
+
+.quick-suggestion-dialog::backdrop {
+    background: rgb(7 20 20 / 78%);
+    backdrop-filter: blur(5px);
+}
+
+.quick-suggestion-dialog h2 {
+    max-width: 420px;
+    margin: 0 2rem 1.25rem 0;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1;
+}
+
+.quick-suggestion-dialog ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    padding-left: 1.25rem;
+    line-height: 1.5;
+}
+
+.quick-suggestion-dialog a {
+    color: var(--sources-water, #85d2ce);
+    font-weight: 800;
+    text-underline-offset: 0.15em;
+}
+
+button.quick-suggestion-close {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0;
+    border: 1px solid rgb(244 240 223 / 30%);
+    border-radius: 0;
+    color: var(--sources-ink, #fff);
+    background: transparent;
+    font: 1.75rem/1 Arial, Helvetica, sans-serif;
+}
+
+button.quick-suggestion-close:hover {
+    background: rgb(244 240 223 / 12%);
+}
+
 .calculator-results h4 {
     margin-bottom: 0.35rem;
     font-size: 1.15rem;
