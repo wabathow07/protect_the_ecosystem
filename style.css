@@ -206,6 +206,17 @@ a {
     text-align: left;
 }
 
+.home-action-heading {
+    font-size: inherit;
+}
+
+.home-action-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    column-gap: 0.25em;
+}
+
 .home-action-group {
     display: grid;
     justify-items: start;
@@ -213,7 +224,7 @@ a {
     max-width: 100%;
 }
 
-.home-action a {
+.home-action-links a {
     position: relative;
     display: inline-block;
     padding-bottom: 1.1em;
@@ -233,18 +244,18 @@ a {
 
 .home-read-more {
     display: inline-block;
-    margin: 0 0.35em;
+    margin-bottom: 0.1em;
     color: #24231c;
     font: 700 0.8em/1.2 Arial, Helvetica, sans-serif;
 }
 
-.home-action .land-link:hover,
-.home-action .land-link:focus-visible {
+.home-action-links .land-link:hover,
+.home-action-links .land-link:focus-visible {
     color: #669d34;
 }
 
-.home-action .water-link:hover,
-.home-action .water-link:focus-visible {
+.home-action-links .water-link:hover,
+.home-action-links .water-link:focus-visible {
     color: #1c7793;
 }
 
