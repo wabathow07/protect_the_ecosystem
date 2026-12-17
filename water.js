@@ -35,7 +35,9 @@ function wrapTextCharacters(element) {
 
     textNodes.forEach((textNode) => {
         const fragment = document.createDocumentFragment();
-        const parts = textNode.nodeValue.split(/(\s+)/);
+        const parts = document.documentElement.lang === "zh-Hant"
+            ? textNode.nodeValue.match(/[\u2e80-\u9fff\u3000-\u303f\uf900-\ufaff]|\s+|[^\s\u2e80-\u9fff\u3000-\u303f\uf900-\ufaff]+/gu) || []
+            : textNode.nodeValue.split(/(\s+)/);
 
         parts.forEach((part) => {
             if (!part || /^\s+$/.test(part)) {
@@ -73,6 +75,22 @@ const textCharSelector = [
     ".water-land-link .water-char"
 ].join(", ");
 let textChars = [...document.querySelectorAll(textCharSelector)];
+
+window.prepareWaterPageText = () => {
+    document.querySelectorAll(".water-word").forEach((word) => {
+        word.replaceWith(document.createTextNode(word.textContent));
+    });
+    document.querySelectorAll(
+        ".content-section h1, .content-section h2, .content-section p, .water-depth-zone, .water-depth-ruler button, .water-land-link"
+    ).forEach((element) => element.normalize());
+};
+
+window.rewrapWaterPageText = () => {
+    document.querySelectorAll(
+        ".content-section h1, .content-section h2, .content-section p, .water-depth-zone, .water-depth-ruler button, .water-land-link"
+    ).forEach(wrapTextCharacters);
+    textChars = [...document.querySelectorAll(textCharSelector)];
+};
 
 if (!reducedMotion) {
     const nextWiggleAt = new WeakMap();
@@ -219,7 +237,9 @@ function updateOceanDepth() {
     }
 
     const activeZone = depthZones[activeIndex];
-    const zoneLabel = activeZone?.querySelector("h2")?.textContent.trim() || "Surface";
+    const zoneLabel = activeZone?.querySelector("h2")?.textContent.trim()
+        || window.translateLanguageText?.("Surface")
+        || "Surface";
     if (depthZoneLabel.textContent.trim() !== zoneLabel) {
         depthZoneLabel.textContent = zoneLabel;
         wrapTextCharacters(depthZoneLabel);
@@ -240,6 +260,7 @@ function scheduleOceanDepthUpdate() {
 
 window.addEventListener("scroll", scheduleOceanDepthUpdate, { passive: true });
 window.addEventListener("resize", scheduleOceanDepthUpdate);
+window.addEventListener("ecosystemlanguagechange", scheduleOceanDepthUpdate);
 scheduleOceanDepthUpdate();
 
 depthTicks.forEach((tick, index) => {

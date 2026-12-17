@@ -1,0 +1,117 @@
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    position: relative;
+    z-index: 0;
+}
+
+.navbar ul {
+    position: relative;
+    z-index: 2;
+}
+
+.navbar {
+    position: relative;
+}
+
+.language-spider {
+    position: absolute;
+    top: 100%;
+    right: 16px;
+    z-index: 1;
+    width: 64px;
+    height: 48px;
+    pointer-events: none;
+}
+
+.language-spider-trigger {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 88px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.language-spider-image {
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    width: 200px;
+    max-width: none;
+    height: auto;
+    filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgb(0 0 0 / 85%));
+    transform: translateX(-50%);
+    transition: top 500ms ease;
+}
+
+.language-spider.is-open .language-spider-image {
+    top: -35px;
+}
+
+.language-spider.is-open .language-spider-trigger {
+    overflow: visible;
+}
+
+.language-spider.is-open {
+    z-index: -1;
+}
+
+.language-spider-trigger:focus-visible,
+.language-option:focus-visible {
+    outline: 2px solid #f3d366;
+    outline-offset: 3px;
+}
+
+.language-menu {
+    position: absolute;
+    top: 78px;
+    right: 0;
+    z-index: 4;
+    display: flex;
+    width: max-content;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.25rem 0 0;
+    pointer-events: auto;
+}
+
+.language-menu[hidden] {
+    display: none;
+}
+
+.language-option {
+    width: fit-content;
+    padding: 0.1rem 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: 500 0.95rem/1.3 system-ui, sans-serif;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.language-option:hover {
+    text-decoration: underline;
+}
+
+.language-option[aria-pressed="true"] {
+    color: #f3d366;
+}
+
+html[lang="zh-Hant"] body {
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .language-spider-image {
+        transition: none;
+    }
+}
