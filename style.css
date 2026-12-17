@@ -235,11 +235,13 @@ a {
 .home-action .land-link:hover,
 .home-action .land-link:focus-visible {
     color: #669d34;
+    text-decoration: underline;
 }
 
 .home-action .water-link:hover,
 .home-action .water-link:focus-visible {
     color: #1c7793;
+    text-decoration: underline;
 }
 
 .info {
