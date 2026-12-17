@@ -225,7 +225,7 @@ a {
     position: absolute;
     bottom: 0.1em;
     left: 50%;
-    transform: translateX(-50%);
+    /* transform: translateX(-50%); */
     color: #24231c;
     font: 700 0.9rem/1 Arial, Helvetica, sans-serif;
     pointer-events: none;
