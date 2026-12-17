@@ -222,7 +222,7 @@ a {
 }
 
 .home-action-arrow {
-    position: absolute;
+    /* position: absolute; */
     bottom: 0.1em;
     left: 50%;
     /* transform: translateX(-50%); */
