@@ -229,7 +229,6 @@ a {
     color: #24231c;
     font: 700 0.9rem/1 Arial, Helvetica, sans-serif;
     pointer-events: none;
-    display: flex;
 }
 
 .home-action .land-link:hover,
